@@ -1,0 +1,35 @@
+{
+  "SPDXID": "SPDXRef-DOCUMENT",
+  "spdxVersion": "SPDX-2.3",
+  "creationInfo": {
+    "created": "2026-01-29T13:32:48Z",
+    "creators": [
+      "Organization: NXP"
+    ],
+    "licenseListVersion": "3.26"
+  },
+  "name": "ISP SDK-isp_sdk_ear_0.1.6_driver_sources",
+  "dataLicense": "CC0-1.0",
+  "documentNamespace": "https://nxp.com/spdx/18da446d-c33c-4555-9ac9-f45c920f6234",
+  "packages": [
+    {
+      "SPDXID": "SPDXRef-package-18da446d-c33c-4555-9ac9-f45c920f6234",
+      "name": "ISP SDK",
+      "versionInfo": "isp_sdk_ear_0.1.6_driver_sources",
+      "licenseConcluded": "(BSD-3-Clause)",
+      "licenseDeclared": "(BSD-3-Clause)",
+      "downloadLocation": "NOASSERTION",
+      "originator": "Organization: ISP SDK",
+      "supplier": "NOASSERTION",
+      "externalRefs": [],
+      "filesAnalyzed": false
+    }
+  ],
+  "relationships": [
+    {
+      "spdxElementId": "SPDXRef-DOCUMENT",
+      "relationshipType": "DESCRIBES",
+      "relatedSpdxElement": "SPDXRef-package-18da446d-c33c-4555-9ac9-f45c920f6234"
+    }
+  ]
+}

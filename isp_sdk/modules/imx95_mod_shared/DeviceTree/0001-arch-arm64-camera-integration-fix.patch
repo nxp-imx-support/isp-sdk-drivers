@@ -1,0 +1,1224 @@
+Copyright 2026 NXP
+SPDX-License-Identifier: BSD-3-Clause
+
+diff --git a/arch/arm64/boot/dts/freescale/Makefile b/arch/arm64/boot/dts/freescale/Makefile
+index 3ca040ceada7..5e6366d30777 100644
+--- a/arch/arm64/boot/dts/freescale/Makefile
++++ b/arch/arm64/boot/dts/freescale/Makefile
+@@ -852,3 +852,217 @@ dtb-$(CONFIG_ARCH_S32) += s32v234-evb.dtb \
+ 			  s32v234-sbc.dtb
+ dtb-$(CONFIG_ARCH_MXC) += imx8qm-mek-sof-cs42888.dtb imx8qm-mek-sof-wm8960.dtb \
+ 			  imx8qm-mek-revd-sof-wm8962.dtb imx8qm-mek-sof.dtb
++
++
++#for use with SDK -> ISP only
++# ITEC mod
++imx95-19x19-evk-jtag-itec-dtbs := imx95-19x19-evk.dtb imx95-19x19-evk-jtag-itec.dtbo
++dtb-$(CONFIG_ARCH_MXC) += imx95-19x19-evk-jtag-itec.dtb
++
++
++#for use with SDK -> 4x ox03c10 on CSI0
++# ITEC mod
++imx95-19x19-evk-jtag-ox03c10-itec-dtbs := imx95-19x19-evk.dtb imx95-19x19-evk-ox03c10.dtbo imx95-19x19-evk-jtag-itec.dtbo
++dtb-$(CONFIG_ARCH_MXC) += imx95-19x19-evk-jtag-ox03c10-itec.dtb
++# ITEC mod
++imx95-19x19-evk-jtag-ox03c10-hdmi-itec-dtbs := imx95-19x19-evk.dtb imx95-19x19-evk-ox03c10.dtbo imx95-19x19-evk-adv7535.dtbo imx95-19x19-evk-jtag-itec.dtbo
++dtb-$(CONFIG_ARCH_MXC) += imx95-19x19-evk-jtag-ox03c10-hdmi-itec.dtb
++# ITEC mod
++imx95-19x19-evk-jtag-ox03c10-lvds0-itec-dtbs := imx95-19x19-evk.dtb imx95-19x19-evk-ox03c10.dtbo imx95-19x19-evk-it6263-lvds0.dtbo imx95-19x19-evk-jtag-itec.dtbo
++dtb-$(CONFIG_ARCH_MXC) += imx95-19x19-evk-jtag-ox03c10-lvds0-itec.dtb
++
++#for use with SDK -> 4x ox03c10 on CSI1
++# ITEC mod
++imx95-19x19-evk-jtag-ox03c10_C1-itec-dtbs := imx95-19x19-evk.dtb imx95-19x19-evk-ox03c10-combo.dtbo imx95-19x19-evk-jtag-itec.dtbo
++dtb-$(CONFIG_ARCH_MXC) += imx95-19x19-evk-jtag-ox03c10_C1-itec.dtb
++# ITEC mod
++imx95-19x19-evk-jtag-ox03c10_C1-lvds0-itec-dtbs := imx95-19x19-evk.dtb imx95-19x19-evk-ox03c10-combo.dtbo imx95-19x19-evk-it6263-lvds0.dtbo imx95-19x19-evk-jtag-itec.dtbo
++dtb-$(CONFIG_ARCH_MXC) += imx95-19x19-evk-jtag-ox03c10_C1-lvds0-itec.dtb
++
++#for use with SDK -> 60 fps TI 4x ox03c10 on CSI0
++# ITEC mod
++imx95-19x19-evk-jtag-ox03c10_60fps-itec-dtbs := imx95-19x19-evk.dtb imx95-19x19-evk-ti-serdes.dtbo imx95-19x19-evk-jtag-itec.dtbo
++dtb-$(CONFIG_ARCH_MXC) += imx95-19x19-evk-jtag-ox03c10_60fps-itec.dtb
++# ITEC mod
++imx95-19x19-evk-jtag-ox03c10_60fps-hdmi-itec-dtbs := imx95-19x19-evk.dtb imx95-19x19-evk-ti-serdes.dtbo imx95-19x19-evk-adv7535.dtbo imx95-19x19-evk-jtag-itec.dtbo
++dtb-$(CONFIG_ARCH_MXC) += imx95-19x19-evk-jtag-ox03c10_60fps-hdmi-itec.dtb
++# ITEC mod
++imx95-19x19-evk-jtag-ox03c10_60fps-lvds0-itec-dtbs := imx95-19x19-evk.dtb imx95-19x19-evk-ti-serdes.dtbo imx95-19x19-evk-it6263-lvds0.dtbo imx95-19x19-evk-jtag-itec.dtbo
++dtb-$(CONFIG_ARCH_MXC) += imx95-19x19-evk-jtag-ox03c10_60fps-lvds0-itec.dtb
++
++
++#for use with SDK -> 1x ox03c10 on CSI0
++imx95-19x19-evk-jtag-ox03c10-single-itec-dtbs := imx95-19x19-evk.dtb imx95-19x19-evk-ox03c10-single.dtbo imx95-19x19-evk-jtag-itec.dtbo
++dtb-$(CONFIG_ARCH_MXC) += imx95-19x19-evk-jtag-ox03c10-single-itec.dtb
++# ITEC mod
++imx95-19x19-evk-jtag-ox03c10-single-hdmi-itec-dtbs := imx95-19x19-evk.dtb imx95-19x19-evk-ox03c10-single.dtbo imx95-19x19-evk-adv7535.dtbo imx95-19x19-evk-jtag-itec.dtbo
++dtb-$(CONFIG_ARCH_MXC) += imx95-19x19-evk-jtag-ox03c10-single-hdmi-itec.dtb
++# ITEC mod
++imx95-19x19-evk-jtag-ox03c10-single-lvds0-itec-dtbs := imx95-19x19-evk.dtb imx95-19x19-evk-ox03c10-single.dtbo imx95-19x19-evk-it6263-lvds0.dtbo imx95-19x19-evk-jtag-itec.dtbo
++dtb-$(CONFIG_ARCH_MXC) += imx95-19x19-evk-jtag-ox03c10-single-lvds0-itec.dtb
++
++#for use with SDK -> 1x ox05b1s on CSI0
++# ITEC mod
++imx95-19x19-evk-jtag-ox05b1s-itec-dtbs := imx95-19x19-evk.dtb imx95-19x19-evk-ox05b1s.dtbo imx95-19x19-evk-jtag-itec.dtbo imx95-19x19-evk-itec_mem-2x256-6x64.dtbo
++dtb-$(CONFIG_ARCH_MXC) += imx95-19x19-evk-jtag-ox05b1s-itec.dtb
++# ITEC mod
++imx95-19x19-evk-jtag-ox05b1s-hdmi-itec-dtbs := imx95-19x19-evk.dtb imx95-19x19-evk-ox05b1s.dtbo imx95-19x19-evk-adv7535.dtbo imx95-19x19-evk-jtag-itec.dtbo imx95-19x19-evk-itec_mem-2x256-6x64.dtbo
++dtb-$(CONFIG_ARCH_MXC) += imx95-19x19-evk-jtag-ox05b1s-hdmi-itec.dtb
++# ITEC mod
++imx95-19x19-evk-jtag-ox05b1s-lvds0-itec-dtbs := imx95-19x19-evk.dtb imx95-19x19-evk-ox05b1s.dtbo imx95-19x19-evk-it6263-lvds0.dtbo imx95-19x19-evk-jtag-itec.dtbo imx95-19x19-evk-itec_mem-2x256-6x64.dtbo
++dtb-$(CONFIG_ARCH_MXC) += imx95-19x19-evk-jtag-ox05b1s-lvds0-itec.dtb
++
++#for use with SDK -> 1x os08a20 on CSI0
++# ITEC mod
++imx95-19x19-evk-jtag-os08a20-itec-dtbs := imx95-19x19-evk.dtb imx95-19x19-evk-os08a20.dtbo imx95-19x19-evk-jtag-itec.dtbo imx95-19x19-evk-itec_mem-2x256-6x64.dtbo
++dtb-$(CONFIG_ARCH_MXC) += imx95-19x19-evk-jtag-os08a20-itec.dtb
++# ITEC mod
++imx95-19x19-evk-jtag-os08a20-hdmi-itec-dtbs := imx95-19x19-evk.dtb imx95-19x19-evk-os08a20.dtbo imx95-19x19-evk-adv7535.dtbo imx95-19x19-evk-jtag-itec.dtbo imx95-19x19-evk-itec_mem-2x256-6x64.dtbo
++dtb-$(CONFIG_ARCH_MXC) += imx95-19x19-evk-jtag-os08a20-hdmi-itec.dtb
++# ITEC mod
++imx95-19x19-evk-jtag-os08a20-lvds0-itec-dtbs := imx95-19x19-evk.dtb imx95-19x19-evk-os08a20.dtbo imx95-19x19-evk-it6263-lvds0.dtbo imx95-19x19-evk-jtag-itec.dtbo imx95-19x19-evk-itec_mem-2x256-6x64.dtbo
++dtb-$(CONFIG_ARCH_MXC) += imx95-19x19-evk-jtag-os08a20-lvds0-itec.dtb
++
++
++#for use with SDK -> 1x ox05b1s on CSI0 + 4x 0x03c10 on CSI1
++# ITEC mod
++imx95-19x19-evk-jtag-ox05b1s-ox03c10-itec-dtbs := imx95-19x19-evk.dtb imx95-19x19-evk-ox05b1s.dtbo imx95-19x19-evk-ox03c10-combo.dtbo imx95-19x19-evk-jtag-itec.dtbo imx95-19x19-evk-itec_mem-2x256-6x64.dtbo
++dtb-$(CONFIG_ARCH_MXC) += imx95-19x19-evk-jtag-ox05b1s-ox03c10-itec.dtb
++# ITEC mod
++imx95-19x19-evk-jtag-ox05b1s-ox03c10-lvds0-itec-dtbs := imx95-19x19-evk.dtb imx95-19x19-evk-ox05b1s.dtbo imx95-19x19-evk-ox03c10-combo.dtbo imx95-19x19-evk-it6263-lvds0.dtbo imx95-19x19-evk-jtag-itec.dtbo imx95-19x19-evk-itec_mem-1x256-7x64.dtbo
++dtb-$(CONFIG_ARCH_MXC) += imx95-19x19-evk-jtag-ox05b1s-ox03c10-lvds0-itec.dtb
++# ITEC mod
++imx95-19x19-evk-jtag-ox05b1s-ox03c10-lvds0_2s-itec-dtbs := imx95-19x19-evk.dtb imx95-19x19-evk-ox05b1s.dtbo imx95-19x19-evk-ox03c10-combo.dtbo imx95-19x19-evk-it6263-lvds0.dtbo imx95-19x19-evk-jtag-itec.dtbo imx95-19x19-evk-itec_mem-2x256-6x64.dtbo
++dtb-$(CONFIG_ARCH_MXC) += imx95-19x19-evk-jtag-ox05b1s-ox03c10-lvds0_2s-itec.dtb
++
++#for use with SDK -> 1x os08a20 on CSI0 + 4x ox03c10 on CSI1
++# ITEC mod
++imx95-19x19-evk-jtag-os08a20-ox03c10-itec-dtbs := imx95-19x19-evk.dtb imx95-19x19-evk-os08a20.dtbo imx95-19x19-evk-ox03c10-combo.dtbo imx95-19x19-evk-jtag-itec.dtbo imx95-19x19-evk-itec_mem-2x256-6x64.dtbo
++dtb-$(CONFIG_ARCH_MXC) += imx95-19x19-evk-jtag-os08a20-ox03c10-itec.dtb
++# ITEC mod
++imx95-19x19-evk-jtag-os08a20-ox03c10-lvds0-itec-dtbs := imx95-19x19-evk.dtb imx95-19x19-evk-os08a20.dtbo imx95-19x19-evk-ox03c10-combo.dtbo imx95-19x19-evk-it6263-lvds0.dtbo imx95-19x19-evk-jtag-itec.dtbo imx95-19x19-evk-itec_mem-1x256-7x64.dtbo
++dtb-$(CONFIG_ARCH_MXC) += imx95-19x19-evk-jtag-os08a20-ox03c10-lvds0-itec.dtb
++# ITEC mod
++imx95-19x19-evk-jtag-os08a20-ox03c10-lvds0_2s-itec-dtbs := imx95-19x19-evk.dtb imx95-19x19-evk-os08a20.dtbo imx95-19x19-evk-ox03c10-combo.dtbo imx95-19x19-evk-it6263-lvds0.dtbo imx95-19x19-evk-jtag-itec.dtbo imx95-19x19-evk-itec_mem-2x256-6x64.dtbo
++dtb-$(CONFIG_ARCH_MXC) += imx95-19x19-evk-jtag-os08a20-ox03c10-lvds0_2s-itec.dtb
++
++
++#for use with SDK -> 4x ox03c10 on CSI0 and 4x ox03c10 on CSI1
++# ITEC mod
++imx95-19x19-evk-jtag-ox03c10_x8-itec-dtbs := imx95-19x19-evk.dtb imx95-19x19-evk-ox03c10.dtbo imx95-19x19-evk-ox03c10-combo.dtbo imx95-19x19-evk-jtag-itec.dtbo
++dtb-$(CONFIG_ARCH_MXC) += imx95-19x19-evk-jtag-ox03c10_x8-itec.dtb
++# ITEC mod
++imx95-19x19-evk-jtag-ox03c10_x8-lvds0-itec-dtbs := imx95-19x19-evk.dtb imx95-19x19-evk-ox03c10.dtbo imx95-19x19-evk-ox03c10-combo.dtbo imx95-19x19-evk-it6263-lvds0.dtbo imx95-19x19-evk-jtag-itec.dtbo
++dtb-$(CONFIG_ARCH_MXC) += imx95-19x19-evk-jtag-ox03c10_x8-lvds0-itec.dtb
++
++
++#for use with SDK -> GUI demo on 2 monitors LVDS0 and LVDS1 - 4x ox03c10 on CSI0
++# ITEC mod
++imx95-19x19-evk-jtag-ox03c10-lvds0_1-itec-dtbs := imx95-19x19-evk.dtb imx95-19x19-evk-ox03c10.dtbo imx95-19x19-evk-it6263-lvds0.dtbo imx95-19x19-evk-it6263-lvds1.dtbo imx95-19x19-evk-jtag-itec.dtbo
++dtb-$(CONFIG_ARCH_MXC) += imx95-19x19-evk-jtag-ox03c10-lvds0_1-itec.dtb
++
++
++#for use with SDK -> CGD handled 4x ox03c10 on CSI0 - medium sized bufferes
++# ITEC mod
++imx95-19x19-evk-jtag-ox03c10-cgd-itec-dtbs := imx95-19x19-evk.dtb imx95-19x19-evk-ox03c10.dtbo imx95-19x19-evk-jtag-itec.dtbo imx95-19x19-evk-itec_mem-8x128.dtbo imx95-19x19-evk-cgd-itec.dtbo
++dtb-$(CONFIG_ARCH_MXC) += imx95-19x19-evk-jtag-ox03c10-cgd-itec.dtb
++# ITEC mod
++imx95-19x19-evk-jtag-ox03c10-hdmi-cgd-itec-dtbs := imx95-19x19-evk.dtb imx95-19x19-evk-ox03c10.dtbo imx95-19x19-evk-adv7535.dtbo imx95-19x19-evk-jtag-itec.dtbo imx95-19x19-evk-itec_mem-8x128.dtbo imx95-19x19-evk-cgd-itec.dtbo
++dtb-$(CONFIG_ARCH_MXC) += imx95-19x19-evk-jtag-ox03c10-hdmi-cgd-itec.dtb
++# ITEC mod
++imx95-19x19-evk-jtag-ox03c10-lvds0-cgd-itec-dtbs := imx95-19x19-evk.dtb imx95-19x19-evk-ox03c10.dtbo imx95-19x19-evk-it6263-lvds0.dtbo imx95-19x19-evk-jtag-itec.dtbo imx95-19x19-evk-itec_mem-8x128.dtbo imx95-19x19-evk-cgd-itec.dtbo
++dtb-$(CONFIG_ARCH_MXC) += imx95-19x19-evk-jtag-ox03c10-lvds0-cgd-itec.dtb
++
++#for use with SDK -> CGD handled ox05, os08 cameras with 2 big buffers
++# ITEC mod
++imx95-19x19-evk-jtag-ox05_os08-cgd-itec-dtbs := imx95-19x19-evk.dtb imx95-19x19-evk-jtag-itec.dtbo imx95-19x19-evk-itec_mem-2x256-6x64.dtbo imx95-19x19-evk-cgd-itec.dtbo
++dtb-$(CONFIG_ARCH_MXC) += imx95-19x19-evk-jtag-ox05_os08-cgd-itec.dtb
++# ITEC mod
++imx95-19x19-evk-jtag-ox05_os08-hdmi-cgd-itec-dtbs := imx95-19x19-evk.dtb imx95-19x19-evk-adv7535.dtbo imx95-19x19-evk-jtag-itec.dtbo imx95-19x19-evk-itec_mem-2x256-6x64.dtbo imx95-19x19-evk-cgd-itec.dtbo
++dtb-$(CONFIG_ARCH_MXC) += imx95-19x19-evk-jtag-ox05_os08-hdmi-cgd-itec.dtb
++# ITEC mod
++imx95-19x19-evk-jtag-ox05_os08-lvds0-cgd-itec-dtbs := imx95-19x19-evk.dtb imx95-19x19-evk-it6263-lvds0.dtbo imx95-19x19-evk-jtag-itec.dtbo imx95-19x19-evk-itec_mem-2x256-6x64.dtbo imx95-19x19-evk-cgd-itec.dtbo
++dtb-$(CONFIG_ARCH_MXC) += imx95-19x19-evk-jtag-ox05_os08-lvds0-cgd-itec.dtb
++
++#for use with SDK -> CGD handled ox05, os08 cameras with 4 big buffers - for work on CSI0 as well as CSI1
++# ITEC mod
++imx95-19x19-evk-jtag-ox05_os08_x2-cgd-itec-dtbs := imx95-19x19-evk.dtb imx95-19x19-evk-jtag-itec.dtbo imx95-19x19-evk-itec_mem-4x256-4x64.dtbo imx95-19x19-evk-cgd-itec.dtbo
++dtb-$(CONFIG_ARCH_MXC) += imx95-19x19-evk-jtag-ox05_os08_x2-cgd-itec.dtb
++
++
++#for use with Verdin + SDK -> 4x ox03c10
++# ITEC mod
++imx95-19x19-verdin-jtag-ox03c10-itec-dtbs := imx95-19x19-verdin.dtb imx95-19x19-verdin-ox03c10.dtbo imx95-19x19-evk-jtag-itec.dtbo
++dtb-$(CONFIG_ARCH_MXC) += imx95-19x19-verdin-jtag-ox03c10-itec.dtb
++# ITEC mod
++imx95-19x19-verdin-jtag-ox03c10-hdmi-itec-dtbs := imx95-19x19-verdin.dtb imx95-19x19-verdin-ox03c10.dtbo imx95-19x19-verdin-adv7535.dtbo imx95-19x19-evk-jtag-itec.dtbo
++dtb-$(CONFIG_ARCH_MXC) += imx95-19x19-verdin-jtag-ox03c10-hdmi-itec.dtb
++# ITEC mod
++imx95-19x19-verdin-jtag-ox03c10-lt8912-itec-dtbs := imx95-19x19-verdin.dtb imx95-19x19-verdin-ox03c10.dtbo imx95-19x19-verdin-lt8912.dtbo imx95-19x19-evk-jtag-itec.dtbo
++dtb-$(CONFIG_ARCH_MXC) += imx95-19x19-verdin-jtag-ox03c10-lt8912-itec.dtb
++
++#for use with Verdin + SDK -> 1x ox03c10
++# ITEC mod
++imx95-19x19-verdin-jtag-ox03c10-single-itec-dtbs := imx95-19x19-verdin.dtb imx95-19x19-verdin-ox03c10-single.dtbo imx95-19x19-evk-jtag-itec.dtbo
++dtb-$(CONFIG_ARCH_MXC) += imx95-19x19-verdin-jtag-ox03c10-single-itec.dtb
++# ITEC mod
++imx95-19x19-verdin-jtag-ox03c10-single-hdmi-itec-dtbs := imx95-19x19-verdin.dtb imx95-19x19-verdin-ox03c10-single.dtbo imx95-19x19-verdin-adv7535.dtbo imx95-19x19-evk-jtag-itec.dtbo
++dtb-$(CONFIG_ARCH_MXC) += imx95-19x19-verdin-jtag-ox03c10-single-hdmi-itec.dtb
++# ITEC mod
++imx95-19x19-verdin-jtag-ox03c10-single-lt8912-itec-dtbs := imx95-19x19-verdin.dtb imx95-19x19-verdin-ox03c10-single.dtbo imx95-19x19-verdin-lt8912.dtbo imx95-19x19-evk-jtag-itec.dtbo
++dtb-$(CONFIG_ARCH_MXC) += imx95-19x19-verdin-jtag-ox03c10-single-lt8912-itec.dtb
++
++#for use with Verdin + SDK -> 1x ox05b1s
++# ITEC mod
++imx95-19x19-verdin-jtag-ox05b1s-itec-dtbs := imx95-19x19-verdin.dtb imx95-19x19-verdin-ox05b1s.dtbo imx95-19x19-evk-jtag-itec.dtbo imx95-19x19-evk-itec_mem-2x256-6x64.dtbo
++dtb-$(CONFIG_ARCH_MXC) += imx95-19x19-verdin-jtag-ox05b1s-itec.dtb
++# ITEC mod
++imx95-19x19-verdin-jtag-ox05b1s-hdmi-itec-dtbs := imx95-19x19-verdin.dtb imx95-19x19-verdin-ox05b1s.dtbo imx95-19x19-verdin-adv7535.dtbo imx95-19x19-evk-jtag-itec.dtbo imx95-19x19-evk-itec_mem-2x256-6x64.dtbo
++dtb-$(CONFIG_ARCH_MXC) += imx95-19x19-verdin-jtag-ox05b1s-hdmi-itec.dtb
++# ITEC mod
++imx95-19x19-verdin-jtag-ox05b1s-lt8912-itec-dtbs := imx95-19x19-verdin.dtb imx95-19x19-verdin-ox05b1s.dtbo imx95-19x19-verdin-lt8912.dtbo imx95-19x19-evk-jtag-itec.dtbo imx95-19x19-evk-itec_mem-2x256-6x64.dtbo
++dtb-$(CONFIG_ARCH_MXC) += imx95-19x19-verdin-jtag-ox05b1s-lt8912-itec.dtb
++
++#for use with Verdin + SDK -> 1x os08a20
++# ITEC mod
++imx95-19x19-verdin-jtag-os08a20-itec-dtbs := imx95-19x19-verdin.dtb imx95-19x19-verdin-os08a20.dtbo imx95-19x19-evk-jtag-itec.dtbo imx95-19x19-evk-itec_mem-2x256-6x64.dtbo
++dtb-$(CONFIG_ARCH_MXC) += imx95-19x19-verdin-jtag-os08a20-itec.dtb
++# ITEC mod
++imx95-19x19-verdin-jtag-os08a20-hdmi-itec-dtbs := imx95-19x19-verdin.dtb imx95-19x19-verdin-os08a20.dtbo imx95-19x19-verdin-adv7535.dtbo imx95-19x19-evk-jtag-itec.dtbo imx95-19x19-evk-itec_mem-2x256-6x64.dtbo
++dtb-$(CONFIG_ARCH_MXC) += imx95-19x19-verdin-jtag-os08a20-hdmi-itec.dtb
++# ITEC mod
++imx95-19x19-verdin-jtag-os08a20-lt8912-itec-dtbs := imx95-19x19-verdin.dtb imx95-19x19-verdin-os08a20.dtbo imx95-19x19-verdin-lt8912.dtbo imx95-19x19-evk-jtag-itec.dtbo imx95-19x19-evk-itec_mem-2x256-6x64.dtbo
++dtb-$(CONFIG_ARCH_MXC) += imx95-19x19-verdin-jtag-os08a20-lt8912-itec.dtb
++
++#for use with Verdin + SDK -> 4x ox03c10 60fps
++# ITEC mod
++imx95-19x19-verdin-jtag-ox03c10_60fps-itec-dtbs := imx95-19x19-verdin.dtb imx95-19x19-verdin-ti-serdes.dtbo imx95-19x19-evk-jtag-itec.dtbo
++dtb-$(CONFIG_ARCH_MXC) += imx95-19x19-verdin-jtag-ox03c10_60fps-itec.dtb
++# ITEC mod
++imx95-19x19-verdin-jtag-ox03c10_60fps-hdmi-itec-dtbs := imx95-19x19-verdin.dtb imx95-19x19-verdin-ti-serdes.dtbo imx95-19x19-verdin-adv7535.dtbo imx95-19x19-evk-jtag-itec.dtbo
++dtb-$(CONFIG_ARCH_MXC) += imx95-19x19-verdin-jtag-ox03c10_60fps-hdmi-itec.dtb
++# ITEC mod
++imx95-19x19-verdin-jtag-ox03c10_60fps-lt8912-itec-dtbs := imx95-19x19-verdin.dtb imx95-19x19-verdin-ti-serdes.dtbo imx95-19x19-verdin-lt8912.dtbo imx95-19x19-evk-jtag-itec.dtbo
++dtb-$(CONFIG_ARCH_MXC) += imx95-19x19-verdin-jtag-ox03c10_60fps-lt8912-itec.dtb
++
++#for use with Verdin + SDK -> CGD handled 4x ox03c10
++# ITEC mod
++imx95-19x19-verdin-jtag-ox03c10-cgd-itec-dtbs := imx95-19x19-verdin.dtb imx95-19x19-verdin-ox03c10.dtbo imx95-19x19-evk-jtag-itec.dtbo imx95-19x19-evk-itec_mem-8x128.dtbo imx95-19x19-evk-cgd-itec.dtbo
++dtb-$(CONFIG_ARCH_MXC) += imx95-19x19-verdin-jtag-ox03c10-cgd-itec.dtb
++# ITEC mod
++imx95-19x19-verdin-jtag-ox03c10-hdmi-cgd-itec-dtbs := imx95-19x19-verdin.dtb imx95-19x19-verdin-ox03c10.dtbo imx95-19x19-verdin-adv7535.dtbo imx95-19x19-evk-jtag-itec.dtbo imx95-19x19-evk-itec_mem-8x128.dtbo imx95-19x19-evk-cgd-itec.dtbo
++dtb-$(CONFIG_ARCH_MXC) += imx95-19x19-verdin-jtag-ox03c10-hdmi-cgd-itec.dtb
++# ITEC mod
++imx95-19x19-verdin-jtag-ox03c10-lt8912-cgd-itec-dtbs := imx95-19x19-verdin.dtb imx95-19x19-verdin-ox03c10.dtbo imx95-19x19-verdin-lt8912.dtbo imx95-19x19-evk-jtag-itec.dtbo imx95-19x19-evk-itec_mem-8x128.dtbo imx95-19x19-evk-cgd-itec.dtbo
++dtb-$(CONFIG_ARCH_MXC) += imx95-19x19-verdin-jtag-ox03c10-lt8912-cgd-itec.dtb
++
++#for use with Verdin + SDK -> CGD handled ox05 or os08 cameras with 2 big buffers
++# ITEC mod
++imx95-19x19-verdin-jtag-ox05_os08-cgd-itec-dtbs := imx95-19x19-verdin.dtb imx95-19x19-evk-jtag-itec.dtbo imx95-19x19-evk-itec_mem-2x256-6x64.dtbo imx95-19x19-evk-cgd-itec.dtbo
++dtb-$(CONFIG_ARCH_MXC) += imx95-19x19-verdin-jtag-ox05_os08-cgd-itec.dtb
++# ITEC mod
++imx95-19x19-verdin-jtag-ox05_os08-hdmi-cgd-itec-dtbs := imx95-19x19-verdin.dtb imx95-19x19-verdin-adv7535.dtbo imx95-19x19-evk-jtag-itec.dtbo imx95-19x19-evk-itec_mem-2x256-6x64.dtbo imx95-19x19-evk-cgd-itec.dtbo
++dtb-$(CONFIG_ARCH_MXC) += imx95-19x19-verdin-jtag-ox05_os08-hdmi-cgd-itec.dtb
++# ITEC mod
++imx95-19x19-verdin-jtag-ox05_os08-lt8912-cgd-itec-dtbs := imx95-19x19-verdin.dtb imx95-19x19-verdin-lt8912.dtbo imx95-19x19-evk-jtag-itec.dtbo imx95-19x19-evk-itec_mem-2x256-6x64.dtbo imx95-19x19-evk-cgd-itec.dtbo
++dtb-$(CONFIG_ARCH_MXC) += imx95-19x19-verdin-jtag-ox05_os08-lt8912-cgd-itec.dtb
+diff --git a/arch/arm64/boot/dts/freescale/imx95-19x19-evk-cgd-itec.dtso b/arch/arm64/boot/dts/freescale/imx95-19x19-evk-cgd-itec.dtso
+new file mode 100644
+index 000000000000..6a57fa39497e
+--- /dev/null
++++ b/arch/arm64/boot/dts/freescale/imx95-19x19-evk-cgd-itec.dtso
+@@ -0,0 +1,121 @@
++// SPDX-License-Identifier: (GPL-2.0+ OR MIT)
++/*
++ * Copyright 2024-2025 NXP
++ */
++
++/dts-v1/;
++/plugin/;
++
++#include "imx95-power.h"
++#include "imx95-clock.h"
++#include <dt-bindings/clock/nxp,imx95-clock.h>
++#include <dt-bindings/interrupt-controller/arm-gic.h>
++
++&lpi2c3 {
++	max96724@27 {
++		status = "disabled";
++	};
++};
++
++&{/} {
++	soc {
++		compatible = "simple-bus";
++		interrupt-parent = <&gic>;
++		#address-cells = <2>;
++		#size-cells = <2>;
++
++		isi: isi@4ad50000 {
++			status = "disabled";
++		};
++
++		mipi_csi0: csi@4ad30000 {
++			status = "disabled";
++		};
++
++		itec_mipi_csi0: iteccsi@4ad30000 {
++			compatible = "itec_mipi_csi0", "syscon";
++			reg = <0x0 0x4ad30000 0x0 0x10000>;
++			interrupts =
++					<GIC_SPI 368 IRQ_TYPE_LEVEL_HIGH>,
++					<GIC_SPI 369 IRQ_TYPE_LEVEL_HIGH>,
++					<GIC_SPI 370 IRQ_TYPE_LEVEL_HIGH>,
++					<GIC_SPI 371 IRQ_TYPE_LEVEL_HIGH>,
++					<GIC_SPI 372 IRQ_TYPE_LEVEL_HIGH>,
++					<GIC_SPI 373 IRQ_TYPE_LEVEL_HIGH>,
++					<GIC_SPI 374 IRQ_TYPE_LEVEL_HIGH>,
++					<GIC_SPI 375 IRQ_TYPE_LEVEL_HIGH>;
++			clocks = <&cameramix_csr IMX95_CLK_CAMBLK_CSI2_FOR0>,
++				 <&scmi_clk IMX95_CLK_CAMAPB>;
++			clock-names = "per", "pixel";
++			phys = <&dphy_rx>;
++			phy-names = "dphy-rx";
++			power-domains = <&scmi_devpd IMX95_PD_CAMERA>;
++			status = "disabled";
++
++			ports {
++				#address-cells = <1>;
++				#size-cells = <0>;
++
++				port@0 {
++					reg = <0>;
++				};
++
++				port@1 {
++					reg = <1>;
++				};
++			};
++		};
++
++		itec_isi_0: itecisi0@4ad50000 {
++			compatible = "itec-isi-0";
++			reg = <0x0 0x4ad50000 0x0 0x10000>;
++			interrupts = <GIC_SPI 221 IRQ_TYPE_LEVEL_HIGH>;
++			clocks = <&scmi_clk IMX95_CLK_CAMISI>;
++			clock-names = "axi";
++			fsl,blk-ctrl = <&cameramix_csr>;
++			power-domains = <&scmi_devpd IMX95_PD_CAMERA>;
++			status = "disabled";
++		};
++
++		itec_isi_1: itecisi1@4ad60000 {
++			compatible = "itec-isi-1";
++			reg = <0x0 0x4ad60000 0x0 0x10000>;
++			interrupts = <GIC_SPI 344 IRQ_TYPE_LEVEL_HIGH>;
++			clocks = <&scmi_clk IMX95_CLK_CAMISI>;
++			clock-names = "axi";
++			fsl,blk-ctrl = <&cameramix_csr>;
++			power-domains = <&scmi_devpd IMX95_PD_CAMERA>;
++			status = "disabled";
++		};
++
++		itec_isi_2: itecisi2@4ad70000 {
++			compatible = "itec-isi-2";
++			reg = <0x0 0x4ad70000 0x0 0x10000>;
++			interrupts = <GIC_SPI 345 IRQ_TYPE_LEVEL_HIGH>;
++			clocks = <&scmi_clk IMX95_CLK_CAMISI>;
++			clock-names = "axi";
++			fsl,blk-ctrl = <&cameramix_csr>;
++			power-domains = <&scmi_devpd IMX95_PD_CAMERA>;
++			status = "disabled";
++		};
++
++		itec_isi_3: itecisi3@4ad80000 {
++			compatible = "itec-isi-3";
++			reg = <0x0 0x4ad80000 0x0 0x10000>;
++			interrupts = <GIC_SPI 346 IRQ_TYPE_LEVEL_HIGH>;
++			clocks = <&scmi_clk IMX95_CLK_CAMISI>;
++			clock-names = "axi";
++			fsl,blk-ctrl = <&cameramix_csr>;
++			power-domains = <&scmi_devpd IMX95_PD_CAMERA>;
++			status = "disabled";
++		};
++
++
++		itec_phy_csr: itecphycsr@4ad20000 {
++			compatible = "itec-phy-csr";
++			reg = <0x0 0x4ad20000 0x0 0x1000>;
++			clocks = <&scmi_clk IMX95_CLK_CAMAPB>;
++		};
++	};
++};
++
+diff --git a/arch/arm64/boot/dts/freescale/imx95-19x19-evk-itec_mem-1x256-7x64.dtso b/arch/arm64/boot/dts/freescale/imx95-19x19-evk-itec_mem-1x256-7x64.dtso
+new file mode 100755
+index 000000000000..fdb3aaab3c76
+--- /dev/null
++++ b/arch/arm64/boot/dts/freescale/imx95-19x19-evk-itec_mem-1x256-7x64.dtso
+@@ -0,0 +1,65 @@
++// SPDX-License-Identifier: (GPL-2.0+ OR MIT)
++/*
++ * Copyright 2024 NXP
++ */
++
++/dts-v1/;
++/plugin/;
++
++&{/} {
++
++
++	reserved-memory {
++		#address-cells = <2>;
++		#size-cells = <2>;
++
++		framebuffer_mu1: framebuffer_mu1 {
++			reg = <0 0xE0000000 0 0x10000000>;
++			no-map;
++			reusable;
++		};
++
++		framebuffer_mu2: framebuffer_mu2 {
++			reg = <0 0xF0000000 0 0x04000000>;
++			no-map;
++			reusable;
++		};
++
++		framebuffer_mu3: framebuffer_mu3 {
++			reg = <0 0xF4000000 0 0x04000000>;
++			no-map;
++			reusable;
++		};
++
++		framebuffer_mu4: framebuffer_mu4 {
++			reg = <0 0xF8000000 0 0x04000000>;
++			no-map;
++			reusable;
++		};
++
++		framebuffer_mu5: framebuffer_mu5 {
++			reg = <0 0xFC00000 0 0x04000000>;
++			no-map;
++			reusable;
++		};
++
++		framebuffer_mu6: framebuffer_mu6 {
++			reg = <1 0x00000000 0 0x04000000>;
++			no-map;
++			reusable;
++		};
++
++		framebuffer_mu7: framebuffer_mu7 {
++			reg = <1 0x04000000 0 0x04000000>;
++			no-map;
++			reusable;
++		};
++
++		framebuffer_mu8: framebuffer_mu8 {
++			reg = <1 0x08000000 0 0x04000000>;
++			no-map;
++			reusable;
++		};
++	};
++};
++
+diff --git a/arch/arm64/boot/dts/freescale/imx95-19x19-evk-itec_mem-2x256-6x64.dtso b/arch/arm64/boot/dts/freescale/imx95-19x19-evk-itec_mem-2x256-6x64.dtso
+new file mode 100755
+index 000000000000..88f620c04c1f
+--- /dev/null
++++ b/arch/arm64/boot/dts/freescale/imx95-19x19-evk-itec_mem-2x256-6x64.dtso
+@@ -0,0 +1,65 @@
++// SPDX-License-Identifier: (GPL-2.0+ OR MIT)
++/*
++ * Copyright 2024 NXP
++ */
++
++/dts-v1/;
++/plugin/;
++
++&{/} {
++
++
++	reserved-memory {
++		#address-cells = <2>;
++		#size-cells = <2>;
++
++		framebuffer_mu1: framebuffer_mu1 {
++			reg = <0 0xE0000000 0 0x10000000>;
++			no-map;
++			reusable;
++		};
++
++		framebuffer_mu2: framebuffer_mu2 {
++			reg = <0 0xF0000000 0 0x10000000>;
++			no-map;
++			reusable;
++		};
++
++		framebuffer_mu3: framebuffer_mu3 {
++			reg = <1 0x00000000 0 0x04000000>;
++			no-map;
++			reusable;
++		};
++
++		framebuffer_mu4: framebuffer_mu4 {
++			reg = <1 0x04000000 0 0x04000000>;
++			no-map;
++			reusable;
++		};
++
++		framebuffer_mu5: framebuffer_mu5 {
++			reg = <1 0x08000000 0 0x04000000>;
++			no-map;
++			reusable;
++		};
++
++		framebuffer_mu6: framebuffer_mu6 {
++			reg = <1 0x0C000000 0 0x04000000>;
++			no-map;
++			reusable;
++		};
++
++		framebuffer_mu7: framebuffer_mu7 {
++			reg = <1 0x10000000 0 0x04000000>;
++			no-map;
++			reusable;
++		};
++
++		framebuffer_mu8: framebuffer_mu8 {
++			reg = <1 0x14000000 0 0x04000000>;
++			no-map;
++			reusable;
++		};
++	};
++};
++
+diff --git a/arch/arm64/boot/dts/freescale/imx95-19x19-evk-itec_mem-4x256-4x64.dtso b/arch/arm64/boot/dts/freescale/imx95-19x19-evk-itec_mem-4x256-4x64.dtso
+new file mode 100755
+index 000000000000..1c4d0fa685cf
+--- /dev/null
++++ b/arch/arm64/boot/dts/freescale/imx95-19x19-evk-itec_mem-4x256-4x64.dtso
+@@ -0,0 +1,65 @@
++// SPDX-License-Identifier: (GPL-2.0+ OR MIT)
++/*
++ * Copyright 2024 NXP
++ */
++
++/dts-v1/;
++/plugin/;
++
++&{/} {
++
++
++	reserved-memory {
++		#address-cells = <2>;
++		#size-cells = <2>;
++
++		framebuffer_mu1: framebuffer_mu1 {
++			reg = <0 0xE0000000 0 0x10000000>;
++			no-map;
++			reusable;
++		};
++
++		framebuffer_mu2: framebuffer_mu2 {
++			reg = <0 0xF0000000 0 0x10000000>;
++			no-map;
++			reusable;
++		};
++
++		framebuffer_mu3: framebuffer_mu3 {
++			reg = <1 0x00000000 0 0x10000000>;
++			no-map;
++			reusable;
++		};
++
++		framebuffer_mu4: framebuffer_mu4 {
++			reg = <1 0x10000000 0 0x10000000>;
++			no-map;
++			reusable;
++		};
++
++		framebuffer_mu5: framebuffer_mu5 {
++			reg = <1 0x20000000 0 0x04000000>;
++			no-map;
++			reusable;
++		};
++
++		framebuffer_mu6: framebuffer_mu6 {
++			reg = <1 0x24000000 0 0x04000000>;
++			no-map;
++			reusable;
++		};
++
++		framebuffer_mu7: framebuffer_mu7 {
++			reg = <1 0x28000000 0 0x04000000>;
++			no-map;
++			reusable;
++		};
++
++		framebuffer_mu8: framebuffer_mu8 {
++			reg = <1 0x2C000000 0 0x04000000>;
++			no-map;
++			reusable;
++		};
++	};
++};
++
+diff --git a/arch/arm64/boot/dts/freescale/imx95-19x19-evk-itec_mem-8x128.dtso b/arch/arm64/boot/dts/freescale/imx95-19x19-evk-itec_mem-8x128.dtso
+new file mode 100755
+index 000000000000..18190d7600e7
+--- /dev/null
++++ b/arch/arm64/boot/dts/freescale/imx95-19x19-evk-itec_mem-8x128.dtso
+@@ -0,0 +1,65 @@
++// SPDX-License-Identifier: (GPL-2.0+ OR MIT)
++/*
++ * Copyright 2024 NXP
++ */
++
++/dts-v1/;
++/plugin/;
++
++&{/} {
++
++
++	reserved-memory {
++		#address-cells = <2>;
++		#size-cells = <2>;
++
++		framebuffer_mu1: framebuffer_mu1 {
++			reg = <0 0xE0000000 0 0x08000000>;
++			no-map;
++			reusable;
++		};
++
++		framebuffer_mu2: framebuffer_mu2 {
++			reg = <0 0xE8000000 0 0x08000000>;
++			no-map;
++			reusable;
++		};
++
++		framebuffer_mu3: framebuffer_mu3 {
++			reg = <0 0xF0000000 0 0x08000000>;
++			no-map;
++			reusable;
++		};
++
++		framebuffer_mu4: framebuffer_mu4 {
++			reg = <0 0xF8000000 0 0x08000000>;
++			no-map;
++			reusable;
++		};
++
++		framebuffer_mu5: framebuffer_mu5 {
++			reg = <1 0x00000000 0 0x08000000>;
++			no-map;
++			reusable;
++		};
++
++		framebuffer_mu6: framebuffer_mu6 {
++			reg = <1 0x08000000 0 0x08000000>;
++			no-map;
++			reusable;
++		};
++
++		framebuffer_mu7: framebuffer_mu7 {
++			reg = <1 0x10000000 0 0x08000000>;
++			no-map;
++			reusable;
++		};
++
++		framebuffer_mu8: framebuffer_mu8 {
++			reg = <1 0x18000000 0 0x08000000>;
++			no-map;
++			reusable;
++		};
++	};
++};
++
+diff --git a/arch/arm64/boot/dts/freescale/imx95-19x19-evk-jtag-itec.dtso b/arch/arm64/boot/dts/freescale/imx95-19x19-evk-jtag-itec.dtso
+new file mode 100644
+index 000000000000..8d85002d1e0d
+--- /dev/null
++++ b/arch/arm64/boot/dts/freescale/imx95-19x19-evk-jtag-itec.dtso
+@@ -0,0 +1,257 @@
++// SPDX-License-Identifier: (GPL-2.0+ OR MIT)
++/*
++ * Copyright 2024 NXP
++ */
++
++/dts-v1/;
++/plugin/;
++
++
++#include "imx95-clock.h"
++#include "imx95-power.h"
++#include <dt-bindings/interrupt-controller/arm-gic.h>
++
++&{/} {
++
++
++	reserved-memory {
++		#address-cells = <2>;
++		#size-cells = <2>;
++
++		framebuffer_mu0: framebuffer_mu0 {
++			reg = <0 0xDFFFFFFF 0 0x00000001>;
++			no-map;
++			reusable;
++			};
++
++		framebuffer_mu1: framebuffer_mu1 {
++			reg = <0 0xE0000000 0 0x04000000>;
++			no-map;
++			reusable;
++		};
++
++		framebuffer_mu2: framebuffer_mu2 {
++			reg = <0 0xE4000000 0 0x04000000>;
++			no-map;
++			reusable;
++		};
++
++		framebuffer_mu3: framebuffer_mu3 {
++			reg = <0 0xE8000000 0 0x04000000>;
++			no-map;
++			reusable;
++		};
++
++		framebuffer_mu4: framebuffer_mu4 {
++			reg = <0 0xEC000000 0 0x04000000>;
++			no-map;
++			reusable;
++		};
++
++		framebuffer_mu5: framebuffer_mu5 {
++			reg = <0 0xF0000000 0 0x04000000>;
++			no-map;
++			reusable;
++		};
++
++		framebuffer_mu6: framebuffer_mu6 {
++			reg = <0 0xF4000000 0 0x04000000>;
++			no-map;
++			reusable;
++		};
++
++		framebuffer_mu7: framebuffer_mu7 {
++			reg = <0 0xF8000000 0 0x04000000>;
++			no-map;
++			reusable;
++		};
++
++		framebuffer_mu8: framebuffer_mu8 {
++			reg = <0 0xFC000000 0 0x04000000>;
++			no-map;
++			reusable;
++		};
++	};
++
++	soc {
++		compatible = "simple-bus";
++		#address-cells = <2>;
++		#size-cells = <2>;
++
++		cammixsdk@4ac10000 {
++			status = "okay";
++			compatible = "nxp,imx-ispsdk-core";
++			#address-cells = <2>;
++			#size-cells = <2>;
++			reg = <0x0 0x4ac10000 0x0 0x10000>;
++			nxp,ispcpu = <&cameramix_fw>;
++			interrupt-parent = <&gic>;
++			power-domains = <&scmi_devpd IMX95_PD_CAMERA>;
++			#clock-cells = <1>;
++			clocks =
++				<&scmi_clk IMX95_CLK_CAMAPB>,
++				<&scmi_clk IMX95_CLK_CAMAXI>,
++				<&scmi_clk IMX95_CLK_CAMISI>;
++			assigned-clocks =
++				<&scmi_clk IMX95_CLK_CAMAPB>,
++				<&scmi_clk IMX95_CLK_CAMAXI>,
++				<&scmi_clk IMX95_CLK_CAMISI>;
++			assigned-clock-parents =
++				<&scmi_clk IMX95_CLK_SYSPLL1_PFD1_DIV2>,
++				<&scmi_clk IMX95_CLK_SYSPLL1_PFD1>,
++				<&scmi_clk IMX95_CLK_SYSPLL1_PFD2>;
++
++			// *** values from cameramix AS document ***
++			//Max freq (VDD=OD)
++			assigned-clock-rates = <133333333>,<800000000>,<667000000>;
++			//Max freq (VDD=Nom)
++			//assigned-clock-rates = <133333333>,<667000000>,<500000000>;
++			//Max freq (VDD=LD)
++			//assigned-clock-rates = <133333333>,<400000000>,<333333333>;
++			// ****************************************************
++
++
++			mailbox@4ac60000 {
++				status = "disabled";
++				compatible = "fsl,imx95-mu-isp";
++				reg = <0x0 0x4ac60000 0x0 0x10000>;
++				interrupts = <GIC_SPI 220 IRQ_TYPE_LEVEL_HIGH>;
++
++				memory-region = <&framebuffer_mu0>;
++			};
++			mailbox@4ac70000 {
++				status = "disabled";
++				compatible = "fsl,imx95-mu-isp";
++				reg = <0x0 0x4ac70000 0x0 0x10000>;
++				interrupts = <GIC_SPI 336 IRQ_TYPE_LEVEL_HIGH>;
++
++				memory-region = <&framebuffer_mu1>;
++			};
++			mailbox@4ac80000 {
++				status = "disabled";
++				compatible = "fsl,imx95-mu-isp";
++				reg = <0x0 0x4ac80000 0x0 0x10000>;
++				interrupts = <GIC_SPI 337 IRQ_TYPE_LEVEL_HIGH>;
++
++				memory-region = <&framebuffer_mu2>;
++			};
++			mailbox@4ac90000 {
++				status = "disabled";
++				compatible = "fsl,imx95-mu-isp";
++				reg = <0x0 0x4ac90000 0x0 0x10000>;
++				interrupts = <GIC_SPI 338 IRQ_TYPE_LEVEL_HIGH>;
++
++				memory-region = <&framebuffer_mu3>;
++			};
++			mailbox@4aca0000 {
++				status = "disabled";
++				compatible = "fsl,imx95-mu-isp";
++				reg = <0x0 0x4aca0000 0x0 0x10000>;
++				interrupts = <GIC_SPI 339 IRQ_TYPE_LEVEL_HIGH>;
++
++				memory-region = <&framebuffer_mu4>;
++			};
++			mailbox@4acb0000 {
++				status = "disabled";
++				compatible = "fsl,imx95-mu-isp";
++				reg = <0x0 0x4acb0000 0x0 0x10000>;
++				interrupts = <GIC_SPI 340 IRQ_TYPE_LEVEL_HIGH>;
++
++				memory-region = <&framebuffer_mu5>;
++			};
++			mailbox@4acc0000 {
++				status = "disabled";
++				compatible = "fsl,imx95-mu-isp";
++				reg = <0x0 0x4acc0000 0x0 0x10000>;
++				interrupts = <GIC_SPI 341 IRQ_TYPE_LEVEL_HIGH>;
++
++				memory-region = <&framebuffer_mu6>;
++			};
++			mailbox@4acd0000 {
++				status = "disabled";
++				compatible = "fsl,imx95-mu-isp";
++				reg = <0x0 0x4acd0000 0x0 0x10000>;
++				interrupts = <GIC_SPI 342 IRQ_TYPE_LEVEL_HIGH>;
++
++				memory-region = <&framebuffer_mu7>;
++			};
++			mailbox@4ace0000 {
++				status = "disabled";
++				compatible = "fsl,imx95-mu-isp";
++				reg = <0x0 0x4ace0000 0x0 0x10000>;
++				interrupts = <GIC_SPI 343 IRQ_TYPE_LEVEL_HIGH>;
++
++				memory-region = <&framebuffer_mu8>;
++			};
++
++			cameramix_sram_ctl: cammixsdk@4add0000 {
++				status = "disabled";
++				compatible = "fsl,imx95-ocram-config", "syscon";
++				#address-cells = <2>;
++				#size-cells = <2>;
++				reg = <0x0 0x4add0000 0x0 0x10000>;
++
++				interrupts =
++					/* ECC multibit or adress error */
++					<GIC_SPI 251 IRQ_TYPE_LEVEL_HIGH>,
++					/* LPCAC write-buffer error */
++					<GIC_SPI 252 IRQ_TYPE_LEVEL_HIGH>,
++					/* LPCAC parity error */
++					<GIC_SPI 253 IRQ_TYPE_LEVEL_HIGH>;
++			};
++
++			cameramix_ocram: cammixsdk@4af80000 {
++				status = "disabled";
++				compatible = "nxp,imx-ispsdk-ocram";
++				reg = <0x0 0x4af80000 0x0 0x18000>;
++				no-map;
++			};
++
++			cameramix_fw: remoteproc {
++				status = "disabled";
++				compatible = "nxp,imx95-ispsdk-rproc";
++				//TODO enabling this will prevent boot
++				//     nxp,blk-ctrl = <&cameramix_csr>;
++				nxp,ocram-cfg = <&cameramix_sram_ctl>;
++				nxp,isp-firmware = "imx9xm0p_isp_fw.bin";
++
++				clocks = <&scmi_clk IMX95_CLK_CAMCM0>;
++				assigned-clocks = 	<&scmi_clk IMX95_CLK_CAMCM0>;
++				assigned-clock-parents = <&scmi_clk IMX95_CLK_SYSPLL1_PFD2>;
++				// values from cameramix AS document
++				//Max freq (VDD=OD)
++				assigned-clock-rates = <400000000>;
++				//Max freq (VDD=Nom)
++				//assigned-clock-rates = <333333333>;
++				//Max freq (VDD=LD)
++				//assigned-clock-rates = <200000000>;
++
++				mba {
++					memory-region = <&ocram_c>;
++					ocram-map = <0x0 0x14000>;
++				};
++			};
++		};
++
++		isp-mu {
++			status = "disabled";
++		};
++
++		ocram_c_config: syscon@4add0000 {
++			status = "disabled";
++		};
++
++		ocram@4af80000 {
++			status = "disabled";
++		};
++
++		imx9_isp: imx9-isp {
++			status = "disabled";
++		};
++
++	};
++};
++
++&lpuart5 {
++	status = "disabled";
++};
+diff --git a/arch/arm64/boot/dts/freescale/imx95-19x19-evk-ox03c10-single.dtso b/arch/arm64/boot/dts/freescale/imx95-19x19-evk-ox03c10-single.dtso
+new file mode 100644
+index 000000000000..5d803b53e214
+--- /dev/null
++++ b/arch/arm64/boot/dts/freescale/imx95-19x19-evk-ox03c10-single.dtso
+@@ -0,0 +1,158 @@
++// SPDX-License-Identifier: (GPL-2.0+ OR MIT)
++/*
++ * Copyright 2023 NXP
++ */
++/dts-v1/;
++/plugin/;
++
++#include <dt-bindings/gpio/gpio.h>
++#include "imx95-pinfunc.h"
++
++&lpi2c3 {
++	#address-cells = <1>;
++	#size-cells = <0>;
++	status = "okay";
++
++	max96724@27 {
++		compatible = "maxim,max96724";
++		reg = <0x27>;
++		status = "okay";
++
++		rst-gpios = <&i2c3_gpio_expander_20 2 GPIO_ACTIVE_LOW>;
++
++		#address-cells = <1>;
++		#size-cells = <0>;
++
++		ports {
++			#address-cells = <1>;
++			#size-cells = <0>;
++
++			port@0 {
++				reg = <0>;
++				#address-cells = <1>;
++				#size-cells = <0>;
++
++				max96724_gmsl_a_in: endpoint@0 {
++					reg = <0>;
++					remote-endpoint = <&mx95mbcam_gmsl_a_out>;
++				};
++
++				max96724_pipe_0_out: endpoint@1 {
++					reg = <1>;
++					remote-endpoint = <&max96724_csi_0_in_0>;
++				};
++			};
++
++			port@4 {
++				reg = <4>;
++				#address-cells = <1>;
++				#size-cells = <0>;
++
++				max96724_csi_0_in_0: endpoint@0 {
++					reg = <0>;
++					remote-endpoint = <&max96724_pipe_0_out>;
++				};
++
++				max96724_csi_0_out: endpoint@4 {
++					reg = <4>;
++					data-lanes = <1 2 3 4>;
++					remote-endpoint = <&mipi_csi0_ep>;
++				};
++			};
++		};
++
++		i2c-mux {
++			#address-cells = <1>;
++			#size-cells = <0>;
++
++			i2c@0 {
++				#address-cells = <1>;
++				#size-cells = <0>;
++				reg = <0>;
++
++				mx95mbcam@40 {
++					compatible = "nxp,mx95mbcam";
++					reg = <0x40>;
++					nxp,camera_sensor_reset_pin = <8>;
++					nxp,camera_sensor_clock_pin = <4>;
++
++					orientation = <2>;
++					rotation = <0>;
++
++					port {
++						mx95mbcam_gmsl_a_out: endpoint {
++							remote-endpoint = <&max96724_gmsl_a_in>;
++						};
++					};
++				};
++			};
++		};
++	};
++};
++
++&dphy_rx {
++	status = "okay";
++};
++
++&mipi_csi0 {
++	status = "okay";
++	virtual-channel;
++
++	ports {
++		#address-cells = <1>;
++		#size-cells = <0>;
++
++		port@0 {
++			reg = <0>;
++			mipi_csi0_ep: endpoint {
++				remote-endpoint = <&max96724_csi_0_out>;
++				data-lanes = <1 2 3 4>;
++				clock-lanes = <0>;
++			};
++		};
++
++		port@1 {
++			reg = <1>;
++				mipi_csi0_out: endpoint {
++				remote-endpoint = <&formatter_0_in>;
++			};
++		};
++	};
++};
++
++&csi_pixel_formatter_0 {
++	status = "okay";
++
++	ports {
++		#address-cells = <1>;
++		#size-cells = <0>;
++
++		port@0 {
++			reg = <0>;
++
++			formatter_0_in: endpoint {
++				remote-endpoint = <&mipi_csi0_out>;
++			};
++		};
++
++		port@1 {
++			reg = <1>;
++
++			formatter_0_out: endpoint {
++				remote-endpoint = <&isi_in_2>;
++			};
++		};
++	};
++};
++
++&isi {
++	status = "okay";
++
++	ports {
++		port@2 {
++			isi_in_2: endpoint {
++				remote-endpoint = <&formatter_0_out>;
++			};
++		};
++	};
++};
+diff --git a/arch/arm64/boot/dts/freescale/imx95-19x19-verdin-ox03c10-single.dtso b/arch/arm64/boot/dts/freescale/imx95-19x19-verdin-ox03c10-single.dtso
+new file mode 100644
+index 000000000000..d3c48d492d7c
+--- /dev/null
++++ b/arch/arm64/boot/dts/freescale/imx95-19x19-verdin-ox03c10-single.dtso
+@@ -0,0 +1,155 @@
++// SPDX-License-Identifier: (GPL-2.0+ OR MIT)
++/*
++ * Copyright 2024 NXP
++ */
++/dts-v1/;
++/plugin/;
++
++#include <dt-bindings/gpio/gpio.h>
++#include "imx95-pinfunc.h"
++
++&lpi2c3 {
++	#address-cells = <1>;
++	#size-cells = <0>;
++	status = "okay";
++
++	max96724@27 {
++		compatible = "maxim,max96724";
++		reg = <0x27>;
++		status = "okay";
++
++		rst-gpios = <&i2c7_pcal6524_23 20 GPIO_ACTIVE_LOW>;
++
++		#address-cells = <1>;
++		#size-cells = <0>;
++
++		ports {
++			#address-cells = <1>;
++			#size-cells = <0>;
++
++			port@0 {
++				reg = <0>;
++				#address-cells = <1>;
++				#size-cells = <0>;
++
++				max96724_gmsl_a_in: endpoint@0 {
++					reg = <0>;
++					remote-endpoint = <&mx95mbcam_gmsl_a_out>;
++				};
++
++				max96724_pipe_0_out: endpoint@1 {
++					reg = <1>;
++					remote-endpoint = <&max96724_csi_0_in_0>;
++				};
++			};
++
++			port@4 {
++				reg = <4>;
++				#address-cells = <1>;
++				#size-cells = <0>;
++
++				max96724_csi_0_in_0: endpoint@0 {
++					reg = <0>;
++					remote-endpoint = <&max96724_pipe_0_out>;
++				};
++
++				max96724_csi_0_out: endpoint@4 {
++					reg = <4>;
++					data-lanes = <1 2 3 4>;
++					remote-endpoint = <&mipi_csi0_ep>;
++				};
++			};
++		};
++
++		i2c-mux {
++			#address-cells = <1>;
++			#size-cells = <0>;
++
++			i2c@0 {
++				#address-cells = <1>;
++				#size-cells = <0>;
++				reg = <0>;
++
++				mx95mbcam@40 {
++					compatible = "nxp,mx95mbcam";
++					reg = <0x40>;
++					nxp,camera_sensor_reset_pin = <8>;
++					nxp,camera_sensor_clock_pin = <4>;
++
++					port {
++						mx95mbcam_gmsl_a_out: endpoint {
++							remote-endpoint = <&max96724_gmsl_a_in>;
++						};
++					};
++				};
++			};
++		};
++	};
++};
++
++&dphy_rx {
++	status = "okay";
++};
++
++&mipi_csi0 {
++	status = "okay";
++	virtual-channel;
++
++	ports {
++		#address-cells = <1>;
++		#size-cells = <0>;
++
++		port@0 {
++			reg = <0>;
++			mipi_csi0_ep: endpoint {
++				remote-endpoint = <&max96724_csi_0_out>;
++				data-lanes = <1 2 3 4>;
++				clock-lanes = <0>;
++			};
++		};
++
++		port@1 {
++			reg = <1>;
++				mipi_csi0_out: endpoint {
++				remote-endpoint = <&formatter_0_in>;
++			};
++		};
++	};
++};
++
++&csi_pixel_formatter_0 {
++	status = "okay";
++
++	ports {
++		#address-cells = <1>;
++		#size-cells = <0>;
++
++		port@0 {
++			reg = <0>;
++
++			formatter_0_in: endpoint {
++				remote-endpoint = <&mipi_csi0_out>;
++			};
++		};
++
++		port@1 {
++			reg = <1>;
++
++			formatter_0_out: endpoint {
++				remote-endpoint = <&isi_in_2>;
++			};
++		};
++	};
++};
++
++&isi {
++	status = "okay";
++
++	ports {
++		port@2 {
++			isi_in_2: endpoint {
++				remote-endpoint = <&formatter_0_out>;
++			};
++		};
++	};
++};

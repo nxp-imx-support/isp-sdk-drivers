@@ -1,0 +1,57 @@
+#*******************************************************************************
+# * Copyright 2023-2024, 2026 NXP
+# *
+# * SPDX-License-Identifier: BSD-3-Clause
+# ******************************************************************************/
+
+OS_DIR = imx95
+
+ccflags-y += -I$(src)/../inc -I$(src)/../../../imx95_mod_shared/inc -DDEBUG=1 -DOS_PLATFORM_$(OS_DIR)
+
+obj-m := imx95nf_isp.o
+
+imx95nf_isp-y := \
+	../linux/src/imx95_isp_dev_isp.o \
+	../linux/src/imx95_isp_dev_pipe_cmds.o \
+	../linux/src/imx95_isp_dev_pipe.o \
+	../linux/src/imx95_isp_devs.o \
+	../linux/src/imx95_isp_main.o \
+
+imx95nf_isp-y += \
+	../../imx95_mod_shared/src/imx95_isp_cache.o \
+	../../imx95_mod_shared/src/imx95_isp_chardev.o\
+	../../imx95_mod_shared/src/imx95_isp_ioctl.o \
+	../../imx95_mod_shared/src/imx95_isp_ioctl_cmds.o \
+	../../imx95_mod_shared/src/imx95_isp_dt_parse.o \
+	../../imx95_mod_shared/src/imx95_isp_simple_fifo.o \
+
+# ISM
+
+ccflags-y += \
+	-I$(src)/../../../ism/port/linux/imx9x \
+	-I$(src)/../../../ism/stubs \
+	-I$(src)/../../../ism/imx9xm0p_drivers/Include \
+	-DDEVICE=2 -DLINUX_EMB -DREV=0 \
+	-I$(src)/../../../ism/port/ \
+	-I$(src)/../../../ism/middleware/ctx_mngr/ \
+	-I$(src)/../../../ism/middleware/comm/ \
+	-I$(src)/../../../ism/middleware/timestamps/ \
+	-I$(src)/../../../ism/port/linux \
+	-I$(src)/../../../ism/middleware/event_handlers/ \
+	-I$(src)/../../../ism/middleware/ismanager/ \
+	-I$(src)/../../../ism
+
+imx95nf_isp-y += \
+	../../ism/imx9xm0p_drivers/Source/edma.o \
+	../../ism/imx9xm0p_drivers/Source/isp.o \
+	../../ism/stubs/arm/_edma_trigger.o \
+	../../ism/stubs/arm/_isp_trigger.o \
+	../../ism/port/linux/qadapter.o \
+	../../ism/middleware/ctx_mngr/ctx_mngr.o \
+	../../ism/middleware/event_handlers/ehandlers.o \
+	../../ism/port/irq_handlers.o \
+	../../ism/port/linux/evtbroker.o \
+	../../ism/middleware/ismanager/ismanager.o \
+	../../ism/middleware/timestamps/timestamps.o \
+	../../ism/port/linux/comm.o \
+	../../ism/port/linux/port.o

@@ -1,0 +1,33 @@
+==================================================
+Copyright (c) 2026 NXP
+==================================================
+Release Notes for IMX95 ISP driver sources
+General
+Change log
+==================================================
+
+--------------------------------------------------
+2026-Feb-06 ISP driver sources 0.1.6
+--------------------------------------------------
+
+General
+=======
+
+  o Build environemnt
+    - Ubuntu 22.04.
+    - Compiler version: aarch64-poky-linux-gcc (GCC) 14.3.0, aarch64-poky-linux-g++ (GCC) 14.3.0
+    - NXP Linux BSP Q3 2025, LF_v6.12.34_2.1.0 imx-yocto-bsp release
+
+  o Target environment
+      - aarch64 imx95 B0 samples (EVK)
+      - ox03c10, ox05b1s, os08a20 sensors
+      - NXP Q3 2025 Linux BSP, LF_v6.12.34_2.1.0 imx-yocto-bsp release
+
+Change log
+==========
+
+  - sources of V4L2 independent linux kernel drivers required by the NXP ISP SDK for imx95
+    - csi_isi driver for RAW image data capture
+    - isp driver for i.mx95 NeoB
+  - makefiles for out-of-tree kernel module build
+  - patch to linux kernel tree providing additional dtb content

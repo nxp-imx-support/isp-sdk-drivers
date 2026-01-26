@@ -1,0 +1,20 @@
+#/*******************************************************************************
+# * Copyright 2024 NXP
+# *
+# * SPDX-License-Identifier: BSD-3-Clause
+# ******************************************************************************/
+
+ccflags-y += -I$(src)/../inc -I$(src)/../../csi_isi_user/inc/ -DDEBUG=1 -DOS_PLATFORM_$(OS_DIR)
+
+obj-m := csi_isi_kern.o
+
+csi_isi_kern-y := \
+	../src/csi_isi_main.o \
+	../src/csi_isi_dev_ioctl.o \
+	../src/csi_isi_dev_ioctl_cmds.o \
+	../src/csi_isi_devs.o \
+	../src/csi_isi_cache.o \
+	../src/csi_isi_dt_parse.o \
+	../src/csi_isi_chardev.o \
+	../src/isi_dev.o \
+	../src/csi_dev.o
